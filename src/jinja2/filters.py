@@ -861,7 +861,9 @@ def do_indent(
             )
 
     if first:
-        rv = indention + rv
+        first_line = rv.split(newline, 1)[0]
+        if blank or first_line:
+            rv = indention + rv
 
     return rv
 
